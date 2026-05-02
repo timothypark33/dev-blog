@@ -1,0 +1,15 @@
+services:
+  blog:
+    image: blog:latest
+    container_name: blog
+    restart: unless-stopped
+    ports:
+      - "8090:80"
+
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    container_name: blog-tunnel
+    restart: unless-stopped
+    command: tunnel --no-autoupdate --url http://blog:80
+    depends_on:
+      - blog

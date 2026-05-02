@@ -1,0 +1,37 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_TITLE } from '../consts';
+---
+
+<!doctype html>
+<html lang="ko">
+	<head>
+		<BaseHead title={`소개 | ${SITE_TITLE}`} description="블로그 소개 페이지" />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<div class="page-shell">
+				<section class="hero-banner">
+					<span class="chip">ABOUT ME</span>
+					<h1>소개</h1>
+					<p>안녕하세요. 프론트 개발자입니다.</p>
+				</section>
+				<section>
+					<p>
+						사용자 경험을 개선하는 UI 구현, 성능 최적화, 그리고 개발 과정에서 얻은 실전 지식을 정리하고 있습니다.
+					</p>
+					<ul class="clean-list card-list">
+						<li>Astro 기반 프론트엔드 개발</li>
+						<li>컴포넌트 구조와 유지보수성</li>
+						<li>배포 자동화와 운영 경험 공유</li>
+						<li>트러블슈팅 기록</li>
+					</ul>
+				</section>
+			</div>
+		</main>
+		<Footer />
+	</body>
+</html>

@@ -1,0 +1,50 @@
+{
+  "project": "Blog",
+  "branchName": "ralph/home-post-list-and-md-content",
+  "description": "홈 화면에서 글 목록을 바로 보여주고 my-headscale 문서를 참고한 포스트/소개 페이지를 반영한다.",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "my-headscale 문서 기반 포스트 콘텐츠 반영",
+      "description": "As a blog reader, I want posts based on real project docs so that I can read practical and consistent content.",
+      "acceptanceCriteria": [
+        "Update existing blog posts to reference content from ~/my-headscale markdown files",
+        "Add at least one additional post based on troubleshooting/setup docs",
+        "Verify in browser using dev-browser skill",
+        "Typecheck passes"
+      ],
+      "priority": 1,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-002",
+      "title": "홈 화면에서 글 목록 즉시 노출",
+      "description": "As a blog visitor, I want to see post list on the home page so that I can navigate articles immediately.",
+      "acceptanceCriteria": [
+        "Home page fetches posts from blog collection",
+        "Home page renders title, date, and description for each post",
+        "A link to full blog index remains available",
+        "Verify in browser using dev-browser skill",
+        "Typecheck passes"
+      ],
+      "priority": 2,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-003",
+      "title": "소개 페이지 직함 갱신",
+      "description": "As a site owner, I want the about page to state I am a frontend developer so that profile information is accurate.",
+      "acceptanceCriteria": [
+        "About page includes statement that author is a frontend developer",
+        "About page content remains valid markdown/astro layout content",
+        "Verify in browser using dev-browser skill",
+        "Typecheck passes"
+      ],
+      "priority": 3,
+      "passes": false,
+      "notes": ""
+    }
+  ]
+}

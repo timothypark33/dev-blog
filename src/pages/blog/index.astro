@@ -1,0 +1,111 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
+import Header from '../../components/Header.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+
+const posts = (await getCollection('blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+const base = import.meta.env.BASE_URL;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<style>
+			main {
+				width: 980px;
+			}
+			.post-grid {
+				display: grid;
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				gap: 1rem;
+				list-style-type: none;
+				margin: 0;
+				padding: 0;
+			}
+			.post-grid li {
+				border: 1px solid rgb(var(--border));
+				background: rgb(var(--surface));
+				border-radius: 14px;
+				padding: 1rem;
+				box-shadow: var(--box-shadow);
+			}
+			.post-grid li * {
+				text-decoration: none;
+				transition: 0.2s ease;
+			}
+			.post-grid li img {
+				margin-bottom: 0.5rem;
+				border-radius: 12px;
+			}
+			.post-grid li a {
+				display: block;
+			}
+			.title {
+				margin: 0 0 0.4rem;
+				color: rgb(var(--text));
+				line-height: 1.35;
+			}
+			.date {
+				margin: 0;
+				color: rgb(var(--muted));
+			}
+			.desc {
+				margin-top: 0.5rem;
+				color: rgb(var(--muted));
+			}
+			.post-grid li a:hover h4,
+			.post-grid li a:hover .date {
+				color: rgb(var(--accent));
+			}
+			.post-grid a:hover img {
+				box-shadow: var(--box-shadow);
+			}
+			@media (max-width: 720px) {
+				.post-grid {
+					grid-template-columns: 1fr;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<div class="page-shell">
+				<section class="hero-banner">
+					<span class="chip">ARTICLE LIST</span>
+					<h1>블로그</h1>
+					<p>최신 글과 트러블슈팅 기록을 한 번에 확인하세요.</p>
+				</section>
+				<section>
+					<h2 class="section-title">게시물</h2>
+					<ul class="post-grid">
+						{
+							posts.map((post) => (
+								<li>
+									<a href={`${base}blog/${post.id}/`}>
+										{post.data.heroImage && (
+											<Image width={720} height={360} src={post.data.heroImage} alt="" />
+										)}
+										<h4 class="title">{post.data.title}</h4>
+										<p class="date">
+											<FormattedDate date={post.data.pubDate} />
+										</p>
+										<p class="desc">{post.data.description}</p>
+									</a>
+								</li>
+							))
+						}
+					</ul>
+				</section>
+			</div>
+		</main>
+		<Footer />
+	</body>
+</html>

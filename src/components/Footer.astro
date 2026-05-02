@@ -1,0 +1,20 @@
+---
+const today = new Date();
+---
+
+<footer>
+	<p class="chip">FRONTEND DEV JOURNAL</p>
+	<p>&copy; {today.getFullYear()} 개발 블로그. All rights reserved.</p>
+</footer>
+<style>
+	footer {
+		padding: 2.2em 1em 4em 1em;
+		background: transparent;
+		color: rgb(var(--muted));
+		text-align: center;
+		border-top: 1px solid rgb(var(--border));
+	}
+	footer p {
+		margin: 0.4rem 0;
+	}
+</style>
